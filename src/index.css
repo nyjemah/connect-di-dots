@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Connect Di Dots — creative marketing agency, Jamaica.
+   Near-black canvas, ivory type, four brand dots: red, amber, teal, purple.
+   Elegant, cinematic, minimal — full-bleed sections and quiet typography.
+   All colors MUST be HSL. */
+
+@layer base {
+  :root {
+    --background: 240 8% 5%;            /* near-black, matches the logo tile */
+    --foreground: 40 22% 92%;           /* warm ivory */
+
+    --card: 240 7% 8%;
+    --card-foreground: 40 22% 92%;
+
+    --popover: 240 7% 8%;
+    --popover-foreground: 40 22% 92%;
+
+    --primary: 40 22% 92%;
+    --primary-foreground: 240 8% 5%;
+
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 40 22% 92%;
+
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 6% 64%;
+
+    --accent: 36 88% 59%;               /* amber dot */
+    --accent-foreground: 240 8% 5%;
+
+    --destructive: 4 72% 50%;
+    --destructive-foreground: 40 22% 92%;
+
+    --border: 240 6% 16%;
+    --input: 240 6% 16%;
+    --ring: 36 88% 59%;
+
+    /* The four dots */
+    --dot-red: 4 78% 57%;
+    --dot-amber: 36 88% 59%;
+    --dot-teal: 174 45% 49%;
+    --dot-purple: 260 52% 52%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 240 7% 8%;
+    --sidebar-foreground: 40 22% 92%;
+    --sidebar-primary: 40 22% 92%;
+    --sidebar-primary-foreground: 240 8% 5%;
+    --sidebar-accent: 240 6% 12%;
+    --sidebar-accent-foreground: 40 22% 92%;
+    --sidebar-border: 240 6% 16%;
+    --sidebar-ring: 36 88% 59%;
+  }
+
+  .dark {
+    --background: 240 8% 5%;
+    --foreground: 40 22% 92%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+  ::selection {
+    background: hsl(var(--dot-amber) / 0.85);
+    color: hsl(var(--background));
+  }
+  *:focus-visible {
+    outline: 2px solid hsl(var(--dot-amber));
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Cormorant Garamond', 'Times New Roman', serif; }
+  .font-sans    { font-family: 'Jost', system-ui, sans-serif; }
+  .font-mono    { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  .ticker-mask {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee {
+    animation: marquee 45s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .reveal-up {
+    animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes revealUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-enter {
+    animation: pageEnter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes pageEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-slow {
+    animation: fadeSlow 1.6s ease both;
+  }
+  @keyframes fadeSlow {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee, .reveal-up, .page-enter, .fade-slow {
+      animation: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
